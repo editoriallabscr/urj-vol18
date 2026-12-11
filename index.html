@@ -51,7 +51,13 @@ a{color:inherit}
 .btn:hover{border-color:var(--deskfg)}
 .btn:disabled{opacity:.35;cursor:default}
 .btn svg{width:18px;height:18px}
-.lng{font-weight:700;letter-spacing:.04em}
+.lsw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;min-height:44px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--chip);cursor:pointer;font:600 .86rem var(--fs);color:var(--mute)}
+.lsw span{position:relative;z-index:1;padding:0 14px;text-align:center;transition:color .25s}
+.lsw i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--deskfg);transition:transform .3s cubic-bezier(.3,.1,.2,1)}
+.lsw[aria-checked=true] i{transform:translateX(100%)}
+.lsw[aria-checked=false] span:nth-of-type(1),.lsw[aria-checked=true] span:nth-of-type(2){color:var(--desk)}
+.lsw:hover{border-color:var(--deskfg)}
+@media (prefers-reduced-motion:reduce){.lsw i,.lsw span{transition:none}}
 .ptr{font:italic 1.5cqi 'Poppins',var(--fs);margin-top:.5cqi;opacity:.75}
 .where{font:italic .95rem var(--ft);min-width:9ch;text-align:center;color:var(--mute)}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 16px 18px;min-height:0}
@@ -82,7 +88,7 @@ a{color:inherit}
 .strip::-webkit-scrollbar{display:none}
 .slot{flex:0 0 var(--sw);aspect-ratio:.707;scroll-snap-align:center;position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.25)}
 @media (min-width:900px) and (min-height:560px){.book{display:block}.strip{display:none}}
-@media (max-width:620px){.bar{padding:8px 10px 4px;gap:6px}.bar h1{font-size:1.1rem;flex-basis:100%}.ctl{flex-wrap:wrap;gap:6px}.btn{min-height:40px;min-width:40px;padding:0 11px;font-size:.84rem}.where{font-size:.85rem;min-width:7ch}}
+@media (max-width:620px){.bar{padding:8px 10px 4px;gap:6px}.bar h1{font-size:1.1rem;flex-basis:100%}.ctl{flex-wrap:wrap;gap:6px}.btn{min-height:40px;min-width:40px;padding:0 11px;font-size:.84rem}.lsw{min-height:40px;font-size:.8rem}.lsw span{padding:0 10px}.where{font-size:.85rem;min-width:7ch}}
 .hint{margin:10px 0 0;font:italic .85rem var(--ft);color:var(--mute);text-align:center}
 
 /* ===== paper ===== */
@@ -256,7 +262,7 @@ a{color:inherit}
 <header class="bar">
   <h1>UNED Research Journal <span>volumen 18 · 2026</span></h1>
   <div class="ctl">
-    <button class="btn lng" id="lang" type="button">EN</button>
+    <button class="lsw" id="lang" type="button" role="switch" aria-checked="false"><i></i><span>Español</span><span>English</span></button>
     <button class="btn" id="toCov" type="button" title="Ir a la portada">Portada</button>
     <button class="btn" id="toIdx" type="button">Índice</button>
     <button class="btn" id="toEnd" type="button" title="Ir a la última página">Final</button>
@@ -537,7 +543,7 @@ function chrome(){
  document.querySelector('.bar h1 span').textContent=Lg('volumen 18 · 2026','volume 18 · 2026');
  const B=(id,t,ti)=>{const e=document.getElementById(id);e.textContent=t;if(ti)e.title=ti};
  B('toCov',Lg('Portada','Cover'),Lg('Ir a la portada','Go to the cover'));B('toIdx',Lg('Índice','Contents'));B('toEnd',Lg('Final','Last page'),Lg('Ir a la última página','Go to the last page'));
- const lb=document.getElementById('lang');lb.textContent=LANG=='en'?'ES':'EN';lb.title=LANG=='en'?'Ver en español':'View in English';lb.setAttribute('aria-label',lb.title);
+ const lb=document.getElementById('lang');lb.setAttribute('aria-checked',LANG=='en'?'true':'false');lb.title=Lg('Idioma: español. Cambiar a inglés','Language: English. Switch to Spanish');lb.setAttribute('aria-label',Lg('Idioma de la revista: inglés','Journal language: English'));
  document.getElementById('prev').setAttribute('aria-label',Lg('Página anterior','Previous page'));document.getElementById('next').setAttribute('aria-label',Lg('Página siguiente','Next page'));
  document.getElementById('tp').setAttribute('aria-label',Lg('Página anterior','Previous page'));document.getElementById('tn').setAttribute('aria-label',Lg('Página siguiente','Next page'));
  document.querySelector('.hint').textContent=wide()?Lg('Pasá las páginas con las flechas del teclado o con un clic en el borde.','Turn the pages with the arrow keys or by clicking the page edge.'):Lg('Deslizá hacia los lados para pasar las páginas.','Swipe sideways to turn the pages.');
